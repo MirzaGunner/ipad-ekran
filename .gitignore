@@ -1,0 +1,7 @@
+# Javni repo: objavljuje se SAMO stranica, fontovi i logotipi.
+/*
+!/.gitignore
+!/index.html
+!/fonts/
+!/LOGO/
+.DS_Store

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Kuća">
+<title>Kuća</title>
+<style>
+/* outfit-latin-ext-200-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200;
+  src: url(fonts/outfit-latin-ext-200-normal.woff2) format('woff2'), url(fonts/outfit-latin-ext-200-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* outfit-latin-200-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 200;
+  src: url(fonts/outfit-latin-200-normal.woff2) format('woff2'), url(fonts/outfit-latin-200-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* outfit-latin-ext-300-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300;
+  src: url(fonts/outfit-latin-ext-300-normal.woff2) format('woff2'), url(fonts/outfit-latin-ext-300-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* outfit-latin-300-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 300;
+  src: url(fonts/outfit-latin-300-normal.woff2) format('woff2'), url(fonts/outfit-latin-300-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* outfit-latin-ext-500-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  src: url(fonts/outfit-latin-ext-500-normal.woff2) format('woff2'), url(fonts/outfit-latin-ext-500-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* outfit-latin-500-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 500;
+  src: url(fonts/outfit-latin-500-normal.woff2) format('woff2'), url(fonts/outfit-latin-500-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}/* outfit-latin-ext-600-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  src: url(fonts/outfit-latin-ext-600-normal.woff2) format('woff2'), url(fonts/outfit-latin-ext-600-normal.woff) format('woff');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* outfit-latin-600-normal */
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600;
+  src: url(fonts/outfit-latin-600-normal.woff2) format('woff2'), url(fonts/outfit-latin-600-normal.woff) format('woff');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; padding: 18px; background: #0d0d0f; color: #eee;
+         font-family: 'Outfit', -apple-system, Helvetica, Arial, sans-serif; -webkit-user-select: none; }
+  .flex { display: -webkit-flex; display: flex; }
+  .wrap { -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -7px; }
+  .between { -webkit-justify-content: space-between; justify-content: space-between; }
+  .center { -webkit-align-items: center; align-items: center; }
+  .col { -webkit-flex-direction: column; flex-direction: column; }
+  .card { background: #1c1c1e; border-radius: 16px; padding: 16px 18px; margin: 0 7px 14px; }
+  .half { width: -webkit-calc(50% - 14px); width: calc(50% - 14px); }
+  .stack .card { margin-left: 0; margin-right: 0; }
+  .stack .card:last-child { margin-bottom: 0; }
+  @media (orientation: portrait) {
+    .half { width: -webkit-calc(100% - 14px); width: calc(100% - 14px); }
+  }
+
+  #top { margin-bottom: 14px; padding: 0 4px; }
+  #clock { font-size: 64px; font-weight: 200; line-height: 1; }
+  #date { font-size: 42px; font-weight: 200; line-height: 1; color: #ccc; text-align: right; white-space: nowrap; }
+  #msg { font-size: 14px; color: #888; text-align: right; margin-top: 4px; min-height: 17px; }
+
+  .lbl { font-size: 13px; color: #8e8e93; text-transform: uppercase; letter-spacing: .5px; }
+  .hero { font-size: 104px; font-weight: 200; line-height: 1; margin: 10px 0 6px; white-space: nowrap; }
+  .hero .ico { font-size: 64px; vertical-align: 18px; margin-right: 6px; }
+  .heroSub { font-size: 26px; font-weight: 500; margin-bottom: 6px; }
+  .mid { font-size: 22px; font-weight: 500; margin: 6px 0 2px; line-height: 1.2; }
+  .sm { font-size: 15px; color: #aaa; line-height: 1.4; }
+  .when { font-size: 26px; font-weight: 300; color: #fff; margin-top: 6px; line-height: 1.15; }
+  .when .rel { font-size: 18px; font-weight: 600; margin-left: 10px; }
+  .rel { color: #ff9f0a; }
+  .g { color: #30d158; } .y { color: #ffd60a; } .o { color: #ff9f0a; } .r { color: #ff453a; }
+  .p { color: #bf5af2; } .m { color: #c8304e; }
+
+  .title { font-size: 20px; font-weight: 600; }
+  .state { font-size: 17px; padding: 5px 14px; border-radius: 14px; background: #333; color: #aaa; }
+  .state.on { background: #1f5f3a; color: #b8f5cf; }
+  .state.err { background: #6b1f1f; color: #ffc9c9; }
+  .stats { margin: 14px 0 14px; }
+  .stat { -webkit-flex: 1; flex: 1; text-align: center; }
+  .val { font-size: 88px; font-weight: 200; line-height: 1; }
+  .row { margin-top: 4px; }
+  .row button { -webkit-flex: 1; flex: 1; margin-right: 4px; }
+  .row button:last-child { margin-right: 0; }
+  button { font-size: 11px; padding: 5px 0; border: 0; border-radius: 6px;
+           background: #2c2c2e; color: #bbb; font-family: inherit; }
+  button:active { background: #48484a; }
+  button.sel { background: #0a84ff; color: #fff; }
+  button.on { background: #24683a; color: #e6ffe9; }
+  button.off { background: #7a2a22; color: #ffe3e0; }
+  /* ---- Arsenal kartica ---- */
+  .ars { position: relative; overflow: hidden;
+         background: -webkit-linear-gradient(left, #000 0%, #1a0000 30%, #b30005 75%, #ef0107 100%);
+         background: linear-gradient(to right, #000 0%, #1a0000 30%, #b30005 75%, #ef0107 100%); }
+  .ars .lbl, .ars .sm { color: rgba(255,255,255,.8); }
+  .ars .rel { color: #fff; font-weight: 600; }
+  .arsfg { position: relative; z-index: 2; }
+  .arslogo { position: absolute; z-index: 1; opacity: .92; }
+  .logo-ars { right: 18px; top: 18px; height: 40px; }
+  .logo-f1  { right: 22px; top: 14px; height: 62px; }
+
+  /* ---- F1 kartica (Ferrari crvena) ---- */
+  .f1c { position: relative; overflow: hidden;
+         background: -webkit-linear-gradient(left, #000 0%, #170000 30%, #9e0000 75%, #d40000 100%);
+         background: linear-gradient(to right, #000 0%, #170000 30%, #9e0000 75%, #d40000 100%); }
+  .f1c .lbl, .f1c .sm { color: rgba(255,255,255,.8); }
+  .f1c .rel { color: #fff; font-weight: 600; }
+
+  /* ---- nebo iza vremena ---- */
+  .sky { position: relative; overflow: hidden; background: #2a3a4c; }
+  .skybg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+  .skybg svg { position: absolute; }
+  .skyshade { position: absolute; left: 0; top: 0; bottom: 0; width: 70%; z-index: 1;
+    background: -webkit-linear-gradient(left, rgba(0,0,0,.28), rgba(0,0,0,0)); background: linear-gradient(to right, rgba(0,0,0,.28), rgba(0,0,0,0)); }
+  .skyfg { position: relative; z-index: 2; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
+  .skyfg .lbl, .skyfg .sm { color: rgba(255,255,255,.85); }
+  .s-vedro       { background: -webkit-linear-gradient(top, #2f7fd0, #86c2ee); background: linear-gradient(#2f7fd0, #86c2ee); }
+  .s-djelimicno  { background: -webkit-linear-gradient(top, #3b82c4, #9cc7e8); background: linear-gradient(#3b82c4, #9cc7e8); }
+  .s-oblacno     { background: -webkit-linear-gradient(top, #56657a, #a3b0be); background: linear-gradient(#56657a, #a3b0be); }
+  .s-kisa        { background: -webkit-linear-gradient(top, #2f3843, #64707d); background: linear-gradient(#2f3843, #64707d); }
+  .s-snijeg      { background: -webkit-linear-gradient(top, #6f7e8d, #c7d1db); background: linear-gradient(#6f7e8d, #c7d1db); }
+  .s-magla       { background: -webkit-linear-gradient(top, #6b737b, #b3b9bf); background: linear-gradient(#6b737b, #b3b9bf); }
+  .s-oluja       { background: -webkit-linear-gradient(top, #15191f, #444d58); background: linear-gradient(#15191f, #444d58); }
+  .s-noc, .s-noc-oblaci { background: -webkit-linear-gradient(top, #070d22, #233259); background: linear-gradient(#070d22, #233259); }
+  @-webkit-keyframes drift { from { -webkit-transform: translateX(0); } to { -webkit-transform: translateX(60px); } }
+  @keyframes drift { from { transform: translateX(0); } to { transform: translateX(60px); } }
+  .drift { -webkit-animation: drift 40s ease-in-out infinite alternate; animation: drift 40s ease-in-out infinite alternate; }
+  .drift2 { -webkit-animation: drift 55s ease-in-out infinite alternate-reverse; animation: drift 55s ease-in-out infinite alternate-reverse; }
+  @-webkit-keyframes fall { from { -webkit-transform: translateY(-30px); } to { -webkit-transform: translateY(30px); } }
+  @keyframes fall { from { transform: translateY(-30px); } to { transform: translateY(30px); } }
+  .fall { -webkit-animation: fall 1.2s linear infinite; animation: fall 1.2s linear infinite; }
+  .fallSlow { -webkit-animation: fall 6s linear infinite; animation: fall 6s linear infinite; }
+</style>
+</head>
+<body>
+
+<div id="top" class="flex between center">
+  <div id="clock">--:--</div>
+  <div><div id="date"></div><div id="msg"></div></div>
+</div>
+
+<div class="flex wrap">
+  <div class="card half sky" id="w-card">
+    <div class="skybg" id="w-bg"></div><div class="skyshade"></div>
+    <div class="skyfg">
+      <div class="lbl" id="w-place">Vani</div>
+      <div class="hero" id="w-temp">–</div>
+      <div class="heroSub" id="w-text"></div>
+      <div class="sm" id="w-sub"></div>
+    </div>
+  </div>
+  <div class="card half">
+    <div class="lbl">Zrak vani · US AQI</div>
+    <div class="hero" id="a-idx">–</div>
+    <div class="heroSub" id="a-text"></div>
+    <div class="sm" id="a-sub"></div>
+  </div>
+</div>
+
+<div class="flex wrap">
+  <div class="card half flex col" style="margin-bottom:14px">
+    <div class="flex between center"><div class="title">Prečišćivač</div><div id="p-state" class="state">…</div></div>
+    <div class="flex stats center" style="-webkit-flex:1; flex:1">
+      <div class="stat"><div class="val" id="p-pm">–</div><div class="lbl">PM2.5 unutra</div></div>
+      <div class="stat"><div class="val" id="p-temp">–</div><div class="lbl">°C unutra</div></div>
+      <div class="stat"><div class="val" id="p-hum">–</div><div class="lbl">Vlaga %</div></div>
+    </div>
+    <div class="flex row">
+      <button class="on" onclick="cmd('purifier/on')">Upali</button>
+      <button class="off" onclick="cmd('purifier/off')">Ugasi</button>
+      <button id="m-auto" onclick="cmd('purifier/mode/auto')">Auto</button>
+      <button id="m-nocni" onclick="cmd('purifier/mode/nocni')">Noćni</button>
+      <button id="m-omiljeni" onclick="cmd('purifier/mode/omiljeni')">Omiljeni</button>
+      <button id="f-1" onclick="cmd('purifier/fan/1')">1</button>
+      <button id="f-2" onclick="cmd('purifier/fan/2')">2</button>
+      <button id="f-3" onclick="cmd('purifier/fan/3')">3</button>
+    </div>
+    <div class="sm" id="p-filter" style="margin-top:6px; font-size:12px"></div>
+  </div>
+
+  <div class="half flex col stack" style="margin: 0 7px 14px">
+    <div class="card ars" style="-webkit-flex:1; flex:1">
+      <img class="arslogo logo-ars" src="LOGO/arsenal-cannon-seeklogo.png" onerror="this.style.display='none'" alt="">
+      <div class="arsfg">
+        <div class="lbl">Arsenal · sljedeća utakmica</div>
+        <div class="mid" id="ars-opp">–</div>
+        <div class="sm" id="ars-comp"></div>
+        <div class="when" id="ars-when"></div>
+      </div>
+    </div>
+    <div class="card f1c" style="-webkit-flex:1; flex:1">
+      <img class="arslogo logo-f1" src="LOGO/ferrari-com-logo.png" onerror="this.style.display='none'" alt="">
+      <div class="arsfg">
+        <div class="lbl">Formula 1 · sljedeća trka</div>
+        <div class="mid" id="f1-name">–</div>
+        <div class="sm" id="f1-place"></div>
+        <div class="when" id="f1-when"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== IQAir (AirVisual) API ključ — zalijepi ga ovdje. Prazno = rezervni izvor Open-Meteo. =====
+var IQAIR_KEY = '';
+// Besplatni Community plan: 5 poziva/min, 500/dan, 10.000/mjesec. IQAir osvježava podatke jednom na sat,
+// pa pitamo svakih 30 min (≈1.500 poziva/mjesec) — ostaje dosta rezerve i za više ekrana/ponovna učitavanja.
+var IQAIR_EVERY = 30 * 60 * 1000;
+var LOC = { name: 'Sarajevo', lat: 43.8563, lon: 18.4131 };
+
+var busy = false;
+var DANI = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'];
+var MJ = ['januar', 'februar', 'mart', 'april', 'maj', 'juni', 'juli', 'august', 'septembar', 'oktobar', 'novembar', 'decembar'];
+var DANI_KR = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
+// Prečišćivač radi samo kad se stranica otvara s Mac servera (http). Na GitHub Pages (https) nije dostupan.
+var HAS_SERVER = location.protocol === 'http:';
+
+function $(id) { return document.getElementById(id); }
+function txt(id, v) { $(id).innerHTML = (v === null || v === undefined) ? '–' : v; }
+
+function req(method, url, done) {
+  var x = new XMLHttpRequest();
+  x.open(method, url, true);
+  x.timeout = 15000;
+  x.onload = function () {
+    var d = null;
+    try { d = JSON.parse(x.responseText); } catch (e) {}
+    done(d, x.status);
+  };
+  x.onerror = x.ontimeout = function () { done(null, 0); };
+  x.send();
+}
+
+function store(k, v) {
+  try {
+    if (v === undefined) return JSON.parse(localStorage.getItem(k));
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch (e) { return null; }
+}
+
+// "2026-12-13T14:00Z", "2026-12-06T13:00:00Z", "...+01:00" -> Date (Safari 10 ne parsira sve oblike)
+function parseISO(s) {
+  var m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)(?::(\d\d))?(?:\.\d+)?(Z|([+-])(\d\d):?(\d\d))?$/.exec(s || '');
+  if (!m) return null;
+  var t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0));
+  if (m[8]) t -= (m[8] === '-' ? -1 : 1) * (+m[9] * 60 + +m[10]) * 60000;
+  return new Date(t);
+}
+
+function when(dt) {
+  var now = new Date();
+  var a = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+  var b = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((a - b) / 86400000);
+  var rel = days <= 0 ? 'danas' : days === 1 ? 'sutra' : 'za ' + days + ' dana';
+  var h = dt.getHours(), mi = dt.getMinutes();
+  return { text: DANI_KR[dt.getDay()] + ' ' + dt.getDate() + '.' + (dt.getMonth() + 1) + '. u ' +
+                 (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi, rel: rel };
+}
+
+function setState(el, data, onTxt, offTxt, errTxt) {
+  if (!data || !data.ok) { el.className = 'state err'; el.innerHTML = errTxt; return; }
+  el.className = data.power ? 'state on' : 'state';
+  el.innerHTML = data.power ? onTxt : offTxt;
+}
+
+function showPurifier(p) {
+  if (!p) return;
+  setState($('p-state'), p, 'Upaljen', 'Ugašen', 'Nedostupan');
+  if (!p.ok) return;
+  txt('p-pm', p.pm25);
+  txt('p-temp', p.temperature == null ? null : Math.round(p.temperature));
+  txt('p-hum', p.humidity);
+  var modes = ['auto', 'nocni', 'omiljeni'], i;
+  for (i = 0; i < modes.length; i++) $('m-' + modes[i]).className = (p.power && p.mode === modes[i]) ? 'sel' : '';
+  for (i = 1; i <= 3; i++) $('f-' + i).className = (p.power && p.mode === 'rucno' && p.fan_level === i) ? 'sel' : '';
+  $('p-filter').innerHTML = p.filter == null ? '' : 'Filter: još ' + p.filter + '%';
+}
+
+// ---------------- Vrijeme (Open-Meteo) ----------------
+var WMO = { 0: ['Vedro', '☀️'], 1: ['Pretežno vedro', '🌤'], 2: ['Djelimično oblačno', '⛅️'], 3: ['Oblačno', '☁️'],
+  45: ['Magla', '🌫'], 48: ['Magla', '🌫'], 51: ['Rosulja', '🌦'], 53: ['Rosulja', '🌦'], 55: ['Rosulja', '🌦'],
+  61: ['Slaba kiša', '🌧'], 63: ['Kiša', '🌧'], 65: ['Jaka kiša', '🌧'], 66: ['Ledena kiša', '🌧'], 67: ['Ledena kiša', '🌧'],
+  71: ['Slab snijeg', '🌨'], 73: ['Snijeg', '🌨'], 75: ['Jak snijeg', '❄️'], 77: ['Snijeg', '🌨'],
+  80: ['Pljuskovi', '🌦'], 81: ['Pljuskovi', '🌧'], 82: ['Jaki pljuskovi', '🌧'], 85: ['Snježni pljuskovi', '🌨'],
+  86: ['Snježni pljuskovi', '🌨'], 95: ['Grmljavina', '⛈'], 96: ['Grmljavina', '⛈'], 99: ['Grmljavina', '⛈'] };
+
+function scene(code, day) {
+  if (code === 0 || code === 1) return day ? 'vedro' : 'noc';
+  if (code === 2) return day ? 'djelimicno' : 'noc-oblaci';
+  if (code === 3) return 'oblacno';
+  if (code === 45 || code === 48) return 'magla';
+  if ([71, 73, 75, 77, 85, 86].indexOf(code) >= 0) return 'snijeg';
+  if ([95, 96, 99].indexOf(code) >= 0) return 'oluja';
+  if (code != null && code >= 51) return 'kisa';
+  return 'oblacno';
+}
+
+function loadWeather(done) {
+  req('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + LOC.lat + '&longitude=' + LOC.lon +
+      '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day' +
+      '&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto', function (d) {
+    if (!d || !d.current) { if (!$('w-card').getAttribute('data-scene')) $('w-sub').innerHTML = 'Nema podataka'; return done(false); }
+    var c = d.current, w = WMO[c.weather_code] || ['', ''];
+    $('w-place').innerHTML = 'Vani · ' + LOC.name;
+    $('w-temp').innerHTML = Math.round(c.temperature_2m) + '°';
+    sky(forcedSky || scene(c.weather_code, c.is_day));
+    $('w-text').innerHTML = w[0];
+    $('w-sub').innerHTML = 'Osjećaj ' + Math.round(c.apparent_temperature) + '° · danas ' +
+      Math.round(d.daily.temperature_2m_min[0]) + '° do ' + Math.round(d.daily.temperature_2m_max[0]) +
+      '° · vjetar ' + Math.round(c.wind_speed_10m || 0) + ' km/h';
+    done(true);
+  });
+}
+
+// ---------------- Zrak vani (IQAir, rezerva Open-Meteo) ----------------
+var POLL = { p2: 'PM2.5', p1: 'PM10', o3: 'Ozon (O₃)', n2: 'NO₂', s2: 'SO₂', co: 'CO' };
+
+function aqiLabel(a) {
+  var s = [[50, 'Dobar', 'g'], [100, 'Umjeren', 'y'], [150, 'Nezdrav za osjetljive', 'o'],
+           [200, 'Nezdrav', 'r'], [300, 'Vrlo nezdrav', 'p'], [99999, 'Opasan', 'm']];
+  for (var i = 0; i < s.length; i++) if (a <= s[i][0]) return s[i];
+}
+
+function showAir(a) {
+  if (!a || a.aqi == null) { if ($('a-idx').innerHTML === '–') $('a-sub').innerHTML = 'Nema podataka'; return; }
+  var l = aqiLabel(a.aqi);
+  $('a-idx').innerHTML = '<span class="' + l[2] + '">' + a.aqi + '</span>';
+  $('a-text').innerHTML = '<span class="' + l[2] + '">' + l[1] + '</span>';
+  $('a-sub').innerHTML = (a.main ? 'Glavni zagađivač: ' + (POLL[a.main] || a.main) + ' · ' : '') + a.src;
+}
+
+function loadAirOpenMeteo(done) {
+  req('GET', 'https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + LOC.lat + '&longitude=' + LOC.lon +
+      '&current=us_aqi,us_aqi_pm2_5,us_aqi_pm10,us_aqi_ozone,us_aqi_nitrogen_dioxide,us_aqi_sulphur_dioxide,us_aqi_carbon_monoxide',
+      function (d) {
+    if (!d || !d.current || d.current.us_aqi == null) { showAir(null); return done(false); }
+    var c = d.current, k = { p2: 'us_aqi_pm2_5', p1: 'us_aqi_pm10', o3: 'us_aqi_ozone', n2: 'us_aqi_nitrogen_dioxide',
+      s2: 'us_aqi_sulphur_dioxide', co: 'us_aqi_carbon_monoxide' }, main = null, best = -1, p;
+    for (p in k) if (c[k[p]] != null && c[k[p]] > best) { best = c[k[p]]; main = p; }
+    showAir({ aqi: Math.round(c.us_aqi), main: main, src: 'Open-Meteo' });
+    done(true);
+  });
+}
+
+function loadAir(done) {
+  if (!IQAIR_KEY) return loadAirOpenMeteo(done);
+  var cached = store('iqair');
+  // Ne trošimo pozive pri svakom ponovnom učitavanju stranice
+  if (cached && new Date().getTime() - cached.t < IQAIR_EVERY - 60000) { showAir(cached.a); return done(true); }
+  req('GET', 'https://api.airvisual.com/v2/nearest_city?lat=' + LOC.lat + '&lon=' + LOC.lon +
+      '&key=' + encodeURIComponent(IQAIR_KEY), function (d) {
+    var p = d && d.status === 'success' && d.data && d.data.current && d.data.current.pollution;
+    if (!p) {
+      // ključ istekao / limit / greška -> privremeno Open-Meteo, a IQAir ponovo pokušavamo za 30 min
+      store('iqair', { t: new Date().getTime(), a: null });
+      return loadAirOpenMeteo(done);
+    }
+    var a = { aqi: p.aqius, main: p.mainus, src: 'IQAir' };
+    store('iqair', { t: new Date().getTime(), a: a });
+    showAir(a);
+    done(true);
+  });
+}
+
+// ---------------- Arsenal (ESPN) ----------------
+var ARS = [['eng.1', 'Premier liga'], ['uefa.champions', 'Liga prvaka'], ['eng.fa', 'FA kup'], ['eng.league_cup', 'Liga kup']];
+
+function loadArsenal(done) {
+  var left = ARS.length, best = null, now = new Date().getTime();
+  function finish() {
+    if (!best) { if ($('ars-opp').innerHTML === '–') $('ars-comp').innerHTML = 'Nema podataka'; return done(false); }
+    var comps = best.ev.competitions[0].competitors, home = comps[0], away = comps[comps.length - 1], i;
+    for (i = 0; i < comps.length; i++) {
+      if (comps[i].homeAway === 'home') home = comps[i];
+      if (comps[i].homeAway === 'away') away = comps[i];
+    }
+    var isHome = home.team.displayName.indexOf('Arsenal') >= 0, w = when(best.dt);
+    $('ars-opp').innerHTML = (isHome ? 'vs ' : '@ ') + (isHome ? away : home).team.displayName;
+    $('ars-comp').innerHTML = best.comp + (isHome ? ' · kod kuće' : ' · u gostima');
+    $('ars-when').innerHTML = w.text + '<span class="rel">' + w.rel + '</span>';
+    done(true);
+  }
+  for (var i = 0; i < ARS.length; i++) (function (lg) {
+    req('GET', 'https://site.api.espn.com/apis/site/v2/sports/soccer/' + lg[0] + '/teams/359/schedule?fixture=true', function (d) {
+      var ev = (d && d.events) || [];
+      for (var j = 0; j < ev.length; j++) {
+        var dt = parseISO(ev[j].date);
+        if (!dt || dt.getTime() < now - 2 * 3600000) continue;
+        if (!best || dt < best.dt) best = { dt: dt, ev: ev[j], comp: lg[1] };
+      }
+      if (--left === 0) finish();
+    });
+  })(ARS[i]);
+}
+
+// ---------------- Formula 1 (Jolpica / Ergast) ----------------
+function showF1(r) {
+  var dt = parseISO(r.date + 'T' + (r.time || '14:00:00Z')), w = when(dt), L = r.Circuit.Location;
+  $('f1-name').innerHTML = r.raceName.replace('Grand Prix', 'GP');
+  $('f1-place').innerHTML = L.locality + ', ' + L.country;
+  $('f1-when').innerHTML = w.text + '<span class="rel">' + w.rel + '</span>';
+}
+
+function loadF1(done) {
+  req('GET', 'https://api.jolpi.ca/ergast/f1/current/next.json', function (d) {
+    var races = d && d.MRData && d.MRData.RaceTable.Races;
+    if (races && races.length) { showF1(races[0]); return done(true); }
+    if (!d) { if ($('f1-name').innerHTML === '–') $('f1-place').innerHTML = 'Nema podataka'; return done(false); }
+    req('GET', 'https://api.jolpi.ca/ergast/f1/' + (new Date().getFullYear() + 1) + '.json', function (d2) {
+      var r2 = d2 && d2.MRData && d2.MRData.RaceTable.Races;
+      if (r2 && r2.length) { showF1(r2[0]); return done(true); }
+      $('f1-place').innerHTML = 'Kalendar još nije objavljen';
+      done(false);
+    });
+  });
+}
+
+
+// ---- crtanje neba iza vremena ----
+function cloud(x, y, w, op, cls, color) {
+  return '<svg class="' + (cls || '') + '" style="left:' + x + '%;top:' + y + 'px;width:' + w + 'px;opacity:' + op + '" viewBox="0 0 200 110">' +
+    '<g fill="' + (color || '#fff') + '"><ellipse cx="70" cy="78" rx="62" ry="28"/><circle cx="78" cy="52" r="32"/>' +
+    '<circle cx="118" cy="44" r="38"/><circle cx="150" cy="66" r="28"/><ellipse cx="130" cy="82" rx="62" ry="24"/></g></svg>';
+}
+function sun(x, y) {
+  return '<svg style="right:' + x + 'px;top:' + y + 'px;width:190px" viewBox="0 0 200 200">' +
+    '<defs><radialGradient id="sg"><stop offset="0" stop-color="#fff8d6"/><stop offset=".35" stop-color="#ffe27a"/>' +
+    '<stop offset=".55" stop-color="#ffd24d" stop-opacity=".45"/><stop offset="1" stop-color="#ffd24d" stop-opacity="0"/></radialGradient></defs>' +
+    '<circle cx="100" cy="100" r="100" fill="url(#sg)"/></svg>';
+}
+function moon() {
+  var h = '<svg style="right:40px;top:26px;width:70px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#f4f1de"/>' +
+    '<circle cx="66" cy="40" r="36" fill="#0d1631"/></svg>';
+  var stars = [[8,20],[22,60],[35,15],[48,90],[60,30],[70,120],[15,140],[42,150],[55,70],[28,105]];
+  for (var i = 0; i < stars.length; i++)
+    h += '<svg style="left:' + stars[i][0] + '%;top:' + stars[i][1] + 'px;width:4px" viewBox="0 0 4 4"><circle cx="2" cy="2" r="2" fill="#fff" opacity="' + (0.4 + (i % 3) * 0.2) + '"/></svg>';
+  return h;
+}
+function drops(snow) {
+  var h = '<svg class="' + (snow ? 'fallSlow' : 'fall') + '" style="left:0;top:40px;width:100%;height:260px" viewBox="0 0 400 200" preserveAspectRatio="none">';
+  for (var i = 0; i < 40; i++) {
+    var x = (i * 53) % 400, y = (i * 37) % 200;
+    h += snow ? '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="#fff" opacity=".85"/>'
+              : '<line x1="' + x + '" y1="' + y + '" x2="' + (x - 4) + '" y2="' + (y + 14) + '" stroke="#cfe3ff" stroke-width="1.6" opacity=".55"/>';
+  }
+  return h + '</svg>';
+}
+function sky(scene) {
+  var h = '';
+  if (scene === 'vedro') h = sun(-30, -40) + cloud(8, 150, 140, .35, 'drift');
+  else if (scene === 'djelimicno') h = sun(30, -30) + cloud(52, 30, 230, .95, 'drift') + cloud(5, 140, 180, .7, 'drift2');
+  else if (scene === 'oblacno') h = cloud(-8, -20, 320, .55, 'drift2') + cloud(45, 10, 300, .75, 'drift') + cloud(20, 120, 280, .5, 'drift2') + cloud(62, 150, 220, .6, 'drift');
+  else if (scene === 'kisa') h = cloud(-5, -40, 340, .5, 'drift', '#c7ced6') + cloud(48, -20, 320, .55, 'drift2', '#b7bfc8') + drops(false);
+  else if (scene === 'snijeg') h = cloud(-5, -40, 340, .6, 'drift') + cloud(50, -25, 300, .65, 'drift2') + drops(true);
+  else if (scene === 'magla') h = cloud(-20, 30, 420, .35, 'drift') + cloud(30, 90, 420, .4, 'drift2') + cloud(-10, 160, 420, .35, 'drift');
+  else if (scene === 'oluja') h = cloud(-5, -40, 340, .35, 'drift', '#8a939e') + cloud(48, -20, 320, .4, 'drift2', '#7b848f') +
+    '<svg style="right:90px;top:60px;width:50px" viewBox="0 0 50 100"><polygon points="28,0 6,55 22,55 14,100 44,38 27,38 36,0" fill="#ffe680" opacity=".85"/></svg>' + drops(false);
+  else if (scene === 'noc') h = moon();
+  else if (scene === 'noc-oblaci') h = moon() + cloud(10, 60, 260, .25, 'drift', '#9fb0d0') + cloud(50, 130, 220, .2, 'drift2', '#9fb0d0');
+  else return;
+  var card = $('w-card');
+  if (card.getAttribute('data-scene') === scene) return;
+  card.setAttribute('data-scene', scene);
+  card.className = 'card half sky s-' + scene;
+  $('w-bg').innerHTML = h;
+}
+var forcedSky = (location.search.match(/nebo=([a-z\-]+)/) || [])[1];
+
+function refresh() {
+  if (busy) return;
+  if (!HAS_SERVER) { showPurifier({ ok: false }); return; }
+  req('GET', '/api/status', function (d) {
+    if (!d) { $('msg').innerHTML = 'Nema veze s Macom'; showPurifier({ ok: false }); return; }
+    $('msg').innerHTML = '';
+    showPurifier(d.purifier);
+  });
+}
+
+function cmd(path) {
+  if (!HAS_SERVER) { $('msg').innerHTML = 'Prečišćivač radi samo preko Mac servera'; return; }
+  busy = true;
+  $('msg').innerHTML = 'Šaljem…';
+  req('POST', '/api/' + path, function (d) {
+    busy = false;
+    if (!d) { $('msg').innerHTML = 'Nema veze s Macom'; return; }
+    $('msg').innerHTML = d.ok ? '' : 'Greška: ' + (d.error || '');
+    showPurifier(d);
+  });
+}
+
+// Raspored osvježavanja (ms): kad izvor ne uspije, ponovo za 1 min (IQAir ima svoj keš od 30 min)
+var JOBS = [
+  { fn: loadWeather, every: 10 * 60000 },
+  { fn: loadAir, every: 15 * 60000 },
+  { fn: loadArsenal, every: 30 * 60000 },
+  { fn: loadF1, every: 60 * 60000 }
+];
+function schedule() {
+  var now = new Date().getTime();
+  for (var i = 0; i < JOBS.length; i++) (function (j) {
+    if (j.running || now < (j.next || 0)) return;
+    j.running = true;
+    j.fn(function (ok) { j.running = false; j.next = new Date().getTime() + (ok ? j.every : 60000); });
+  })(JOBS[i]);
+}
+
+function tick() {
+  var n = new Date(), h = n.getHours(), m = n.getMinutes();
+  $('clock').innerHTML = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  $('date').innerHTML = DANI[n.getDay()] + ', ' + n.getDate() + '. ' + MJ[n.getMonth()];
+}
+
+tick();
+refresh();
+schedule();
+setInterval(tick, 5000);
+setInterval(refresh, 15000);
+setInterval(schedule, 20000);
+</script>
+</body>
+</html>
