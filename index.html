@@ -86,6 +86,20 @@
   .half { width: -webkit-calc(50% - 14px); width: calc(50% - 14px); }
   .stack .card { margin-left: 0; margin-right: 0; }
   .stack .card:last-child { margin-bottom: 0; }
+  /* landscape: dva reda kartica popunjavaju cijeli ekran */
+  @media (orientation: landscape) {
+    html, body { height: 100%; }
+    body { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+    body > .wrap { -webkit-flex: 1; flex: 1; }
+    body > .wrap:last-of-type .card { margin-bottom: 0; }
+    .hero { font-size: 128px; }
+    .mid { font-size: 30px; margin-top: 14px; }
+    .sm { font-size: 17px; }
+    .when { font-size: 34px; margin-top: 14px; }
+    .when .rel { font-size: 22px; }
+    .logo-ars { height: 56px; } .logo-f1 { height: 84px; }
+    .ars, .f1c { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+  }
   @media (orientation: portrait) {
     .half { width: -webkit-calc(100% - 14px); width: calc(100% - 14px); }
   }
@@ -193,28 +207,7 @@
 </div>
 
 <div class="flex wrap">
-  <div class="card half flex col" style="margin-bottom:14px">
-    <div class="flex between center"><div class="title">Prečišćivač</div><div id="p-state" class="state">…</div></div>
-    <div class="flex stats center" style="-webkit-flex:1; flex:1">
-      <div class="stat"><div class="val" id="p-pm">–</div><div class="lbl">PM2.5 unutra</div></div>
-      <div class="stat"><div class="val" id="p-temp">–</div><div class="lbl">°C unutra</div></div>
-      <div class="stat"><div class="val" id="p-hum">–</div><div class="lbl">Vlaga %</div></div>
-    </div>
-    <div class="flex row">
-      <button class="on" onclick="cmd('purifier/on')">Upali</button>
-      <button class="off" onclick="cmd('purifier/off')">Ugasi</button>
-      <button id="m-auto" onclick="cmd('purifier/mode/auto')">Auto</button>
-      <button id="m-nocni" onclick="cmd('purifier/mode/nocni')">Noćni</button>
-      <button id="m-omiljeni" onclick="cmd('purifier/mode/omiljeni')">Omiljeni</button>
-      <button id="f-1" onclick="cmd('purifier/fan/1')">1</button>
-      <button id="f-2" onclick="cmd('purifier/fan/2')">2</button>
-      <button id="f-3" onclick="cmd('purifier/fan/3')">3</button>
-    </div>
-    <div class="sm" id="p-filter" style="margin-top:6px; font-size:12px"></div>
-  </div>
-
-  <div class="half flex col stack" style="margin: 0 7px 14px">
-    <div class="card ars" style="-webkit-flex:1; flex:1">
+  <div class="card half ars">
       <img class="arslogo logo-ars" src="LOGO/arsenal-cannon-seeklogo.png" onerror="this.style.display='none'" alt="">
       <div class="arsfg">
         <div class="lbl">Arsenal · sljedeća utakmica</div>
@@ -222,8 +215,8 @@
         <div class="sm" id="ars-comp"></div>
         <div class="when" id="ars-when"></div>
       </div>
-    </div>
-    <div class="card f1c" style="-webkit-flex:1; flex:1">
+  </div>
+  <div class="card half f1c">
       <img class="arslogo logo-f1" src="LOGO/ferrari-com-logo.png" onerror="this.style.display='none'" alt="">
       <div class="arsfg">
         <div class="lbl">Formula 1 · sljedeća trka</div>
@@ -231,7 +224,6 @@
         <div class="sm" id="f1-place"></div>
         <div class="when" id="f1-when"></div>
       </div>
-    </div>
   </div>
 </div>
 
@@ -243,12 +235,9 @@ var IQAIR_KEY = '5ab6f968-a1ff-4e45-abb6-fd90cd9d4f48';
 var IQAIR_EVERY = 30 * 60 * 1000;
 var LOC = { name: 'Sarajevo', lat: 43.8563, lon: 18.4131 };
 
-var busy = false;
 var DANI = ['nedjelja', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota'];
 var MJ = ['januar', 'februar', 'mart', 'april', 'maj', 'juni', 'juli', 'august', 'septembar', 'oktobar', 'novembar', 'decembar'];
 var DANI_KR = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
-// Prečišćivač radi samo kad se stranica otvara s Mac servera (http). Na GitHub Pages (https) nije dostupan.
-var HAS_SERVER = location.protocol === 'http:';
 
 function $(id) { return document.getElementById(id); }
 function txt(id, v) { $(id).innerHTML = (v === null || v === undefined) ? '–' : v; }
@@ -291,25 +280,6 @@ function when(dt) {
   var h = dt.getHours(), mi = dt.getMinutes();
   return { text: DANI_KR[dt.getDay()] + ' ' + dt.getDate() + '.' + (dt.getMonth() + 1) + '. u ' +
                  (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi, rel: rel };
-}
-
-function setState(el, data, onTxt, offTxt, errTxt) {
-  if (!data || !data.ok) { el.className = 'state err'; el.innerHTML = errTxt; return; }
-  el.className = data.power ? 'state on' : 'state';
-  el.innerHTML = data.power ? onTxt : offTxt;
-}
-
-function showPurifier(p) {
-  if (!p) return;
-  setState($('p-state'), p, 'Upaljen', 'Ugašen', 'Nedostupan');
-  if (!p.ok) return;
-  txt('p-pm', p.pm25);
-  txt('p-temp', p.temperature == null ? null : Math.round(p.temperature));
-  txt('p-hum', p.humidity);
-  var modes = ['auto', 'nocni', 'omiljeni'], i;
-  for (i = 0; i < modes.length; i++) $('m-' + modes[i]).className = (p.power && p.mode === modes[i]) ? 'sel' : '';
-  for (i = 1; i <= 3; i++) $('f-' + i).className = (p.power && p.mode === 'rucno' && p.fan_level === i) ? 'sel' : '';
-  $('p-filter').innerHTML = p.filter == null ? '' : 'Filter: još ' + p.filter + '%';
 }
 
 // ---------------- Vrijeme (Open-Meteo) ----------------
@@ -502,28 +472,6 @@ function sky(scene) {
 }
 var forcedSky = (location.search.match(/nebo=([a-z\-]+)/) || [])[1];
 
-function refresh() {
-  if (busy) return;
-  if (!HAS_SERVER) { showPurifier({ ok: false }); return; }
-  req('GET', '/api/status', function (d) {
-    if (!d) { $('msg').innerHTML = 'Nema veze s Macom'; showPurifier({ ok: false }); return; }
-    $('msg').innerHTML = '';
-    showPurifier(d.purifier);
-  });
-}
-
-function cmd(path) {
-  if (!HAS_SERVER) { $('msg').innerHTML = 'Prečišćivač radi samo preko Mac servera'; return; }
-  busy = true;
-  $('msg').innerHTML = 'Šaljem…';
-  req('POST', '/api/' + path, function (d) {
-    busy = false;
-    if (!d) { $('msg').innerHTML = 'Nema veze s Macom'; return; }
-    $('msg').innerHTML = d.ok ? '' : 'Greška: ' + (d.error || '');
-    showPurifier(d);
-  });
-}
-
 // Raspored osvježavanja (ms): kad izvor ne uspije, ponovo za 1 min (IQAir ima svoj keš od 30 min)
 var JOBS = [
   { fn: loadWeather, every: 10 * 60000 },
@@ -547,10 +495,8 @@ function tick() {
 }
 
 tick();
-refresh();
 schedule();
 setInterval(tick, 5000);
-setInterval(refresh, 15000);
 setInterval(schedule, 20000);
 </script>
 </body>
